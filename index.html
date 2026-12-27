@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pan diario de la Palabra | Misal Digital · Táchira</title>
+  <meta name="description" content="Misal diario interactivo con la liturgia completa de la Misa, lecturas, reflexión y semilla de fe. Táchira, Venezuela." />
+  <meta property="og:title" content="Pan diario de la Palabra | Alimento para el alma" />
+  <meta property="og:description" content="Sigue la Santa Misa completa, las lecturas del día y una reflexión cercana. Táchira, Venezuela." />
+  <meta property="og:image" content="https://github.io" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="badge-construccion">Piloto Ene–Feb 2027</span>
+      <h1>Pan diario de la Palabra</h1>
+      <p class="subtitle">Táchira · Venezuela</p>
+    </div>
+    <div class="controls">
+      <button id="btn-font-down" title="Reducir letra">A-</button>
+      <button id="btn-font-up" title="Aumentar letra">A+</button>
+      <button id="btn-theme" title="Modo lectura cálido">☀️</button>
+    </div>
+  </header>
+
+  <nav class="date-navigator no-print">
+    <div class="month-tabs">
+      <button class="month-btn active" data-month="2027-01">Enero 2027</button>
+      <button class="month-btn" data-month="2027-02">Febrero 2027</button>
+    </div>
+    <div class="day-scroller" id="day-scroller"></div>
+  </nav>
+
+  <main id="app-web" class="container no-print">
+    <div class="day-header-card">
+      <div class="liturgical-pill" id="liturgical-badge">Color litúrgico</div>
+      <h2 id="day-title">Cargando fecha...</h2>
+      <p id="day-celebration" class="celebration-text"></p>
+      <p id="day-rubric-note" class="rubric-banner"></p>
+    </div>
+
+    <div class="section-tabs">
+      <button class="tab-btn active" data-target="sec-iniciales">A) Ritos iniciales</button>
+      <button class="tab-btn" data-target="sec-palabra">B) Liturgia de la Palabra</button>
+      <button class="tab-btn" data-target="sec-eucaristia">C) Liturgia eucarística</button>
+      <button class="tab-btn" data-target="sec-finales">D) Rito de conclusión</button>
+      <button class="tab-btn tab-pastoral" data-target="sec-semilla">🌱 Semilla y Santo</button>
+    </div>
+
+    <section id="sec-iniciales" class="content-card active">
+      <span class="tag">A) Ritos iniciales</span>
+      <p class="rubrica">🧍 De pie. Entrada, saludo al altar y al pueblo congregado.</p>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">Sacerdote:</span> En el nombre del Padre, y del Hijo, y del Espíritu Santo. — <span class="pueblo"><strong>R/.</strong> Amén.</span></p>
+        <p><span class="rol">Sacerdote:</span> La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes. — <span class="pueblo"><strong>R/.</strong> Y con tu espíritu.</span></p>
+      </div>
+      <hr class="soft-divider" />
+      <h3>Acto penitencial · Señor, ten piedad</h3>
+      <div class="liturgy-dialogue">
+        <p class="pueblo"><span class="rol">Todos:</span> Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor.</p>
+        <p><span class="rol">Sacerdote:</span> Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna. — <span class="pueblo"><strong>R/.</strong> Amén.</span></p>
+        <p><span class="rol">V/.</span> Señor, ten piedad. <span class="pueblo"><strong>R/.</strong> Señor, ten piedad.</span><br>
+        <span class="rol">V/.</span> Cristo, ten piedad. <span class="pueblo"><strong>R/.</strong> Cristo, ten piedad.</span><br>
+        <span class="rol">V/.</span> Señor, ten piedad. <span class="pueblo"><strong>R/.</strong> Señor, ten piedad.</span></p>
+      </div>
+      <div id="gloria-box" class="liturgy-box">
+        <h3>Gloria a Dios en el cielo</h3>
+        <p class="pueblo">Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor. Por tu inmensa gloria te alabamos, te bendecimos, te adoramos, te glorificamos, te damos gracias, Señor Dios, Rey celestial, Dios Padre todopoderoso. Señor, Hijo único, Jesucristo. Señor Dios, Cordero de Dios, Hijo del Padre; tú que quitas el pecado del mundo, ten piedad de nosotros; tú que quitas el pecado del mundo, atiende nuestra súplica; tú que estás sentado a la derecha del Padre, ten piedad de nosotros; porque solo tú eres Santo, solo tú Señor, solo tú Altísimo, Jesucristo, con el Espíritu Santo en la gloria de Dios Padre. Amén.</p>
+      </div>
+      <hr class="soft-divider" />
+      <span class="tag-sub">Colecta (Propia del día)</span>
+      <p><span class="rol">Sacerdote:</span> Oremos. <span class="rubrica">(Breve silencio)</span></p>
+      <p id="oracion-colecta" class="prayer-text"></p>
+      <p class="pueblo"><span class="rol">Asamblea:</span> Amén.</p>
+    </section>
+
+    <section id="sec-palabra" class="content-card">
+      <span class="tag">B) Liturgia de la Palabra</span>
+      <p class="rubrica">🪑 Sentados. Silencio y escucha de las lecturas bíblicas.</p>
+      <div class="reading-block">
+        <span class="tag-sub">Primera Lectura</span>
+        <h3 id="r1-cita"></h3>
+        <div id="r1-texto" class="scripture-text"></div>
+        <p class="liturgy-response"><span class="rol">Lector:</span> Palabra de Dios. — <span class="pueblo"><strong>R/.</strong> Te alabamos, Señor.</span></p>
+      </div>
+      <div class="psalm-block">
+        <span class="tag-sub">Salmo Responsorial</span>
+        <h3 id="salmo-cita"></h3>
+        <p id="salmo-antifona" class="antifona"></p>
+        <div id="salmo-texto" class="scripture-text"></div>
+      </div>
+      <div class="reading-block" id="r2-container" style="display:none;">
+        <span class="tag-sub">Segunda Lectura</span>
+        <h3 id="r2-cita"></h3>
+        <div id="r2-texto" class="scripture-text"></div>
+        <p class="liturgy-response"><span class="rol">Lector:</span> Palabra de Dios. — <span class="pueblo"><strong>R/.</strong> Te alabamos, Señor.</span></p>
+      </div>
+      <hr class="soft-divider" />
+      <p class="rubrica">🧍 De pie. Aclamación antes de la lectura del Evangelio.</p>
+      <div class="acclamation-box">
+        <p id="ev-aclamacion" class="antifona"></p>
+      </div>
+      <div class="gospel-block">
+        <span class="tag-sub">Santo Evangelio</span>
+        <div class="liturgy-dialogue">
+          <p><span class="rol">Sacerdote:</span> El Señor esté con ustedes. — <span class="pueblo"><strong>R/.</strong> Y con tu espíritu.</span></p>
+          <p><span class="rol">Sacerdote:</span> Lectura del santo Evangelio según <span id="ev-cita-intro"></span> — <span class="pueblo"><strong>R/.</strong> Gloria a ti, Señor.</span></p>
+        </div>
+        <h3 id="ev-cita" style="margin-top:8px;"></h3>
+        <div id="ev-texto" class="scripture-text"></div>
+        <p class="liturgy-response"><span class="rol">Sacerdote:</span> Palabra del Señor. — <span class="pueblo"><strong>R/.</strong> Gloria a ti, Señor Jesús.</span></p>
+      </div>
+      <hr class="soft-divider" />
+      <p class="rubrica">🪑 Sentados. Homilía / Reflexión diaria (seguida de breve silencio).</p>
+      <div class="reflection-inline">
+        <h3 id="ref-titulo"></h3>
+        <div id="ref-texto" class="body-text"></div>
+      </div>
+      <div id="credo-box" class="liturgy-box" style="display:none;">
+        <p class="rubrica">🧍 De pie. Profesión de fe.</p>
+        <h3>Credo de los Apóstoles</h3>
+        <p class="pueblo">Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha del Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.</p>
+      </div>
+      <div class="liturgy-box">
+        <p class="rubrica">🧍 De pie. Oración universal (de los fieles).</p>
+        <p>A cada intención respondemos: <span class="pueblo"><strong>R/. Te lo pedimos, Señor.</strong></span></p>
+      </div>
+    </section>
+    <section id="sec-eucaristia" class="content-card">
+      <span class="tag">C) Liturgia eucarística</span>
+      <p class="rubrica">🪑 Sentados. Preparación de los dones.</p>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">Sacerdote:</span> Oren, hermanos, para que este sacrificio, mío y de ustedes, sea agradable a Dios, Padre todopoderoso.</p>
+        <p class="pueblo"><span class="rol">Asamblea:</span> El Señor reciba de tus manos este sacrificio, para alabanza y gloria de su nombre, para nuestro bien y el de toda su santa Iglesia.</p>
+      </div>
+      <p class="rubrica">🧍 De pie.</p>
+      <span class="tag-sub">Oración sobre las ofrendas (Propia del día)</span>
+      <p id="oracion-ofrendas" class="prayer-text"></p>
+      <p class="pueblo"><span class="rol">Asamblea:</span> Amén.</p>
+      <hr class="soft-divider" />
+      <h3>Plegaria Eucarística</h3>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">V/.</span> El Señor esté con ustedes. — <span class="pueblo"><strong>R/.</strong> Y con tu espíritu.</span><br>
+        <span class="rol">V/.</span> Levantemos el corazón. — <span class="pueblo"><strong>R/.</strong> Lo tenemos levantado hacia el Señor.</span><br>
+        <span class="rol">V/.</span> Demos gracias al Señor, nuestro Dios. — <span class="pueblo"><strong>R/.</strong> Es justo y necesario.</span></p>
+      </div>
+      <div class="liturgy-box">
+        <p class="pueblo"><strong>Santo, Santo, Santo</strong> es el Señor, Dios del Universo. Llenos están el cielo y la tierra de tu gloria. Hosanna en el cielo. Bendito el que viene en nombre del Señor. Hosanna en el cielo.</p>
+      </div>
+      <p class="rubrica">🧎 De rodillas durante la consagración.</p>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">Sacerdote:</span> Este es el Misterio de la fe. — <span class="pueblo"><strong>R/.</strong> Anunciamos tu muerte, proclamamos tu resurrección. ¡Ven, Señor Jesús!</span></p>
+        <p><span class="rol">Sacerdote:</span> Por Cristo, con él y en él... — <span class="pueblo"><strong>R/.</strong> Amén.</span></p>
+      </div>
+      <hr class="soft-divider" />
+      <h3>Rito de la comunión</h3>
+      <p class="rubrica">🧍 De pie. Oración del Señor · Rito de la paz · Fracción del Pan · Comunión.</p>
+      <div class="liturgy-dialogue">
+        <p class="pueblo"><strong>Padre nuestro</strong>, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal.</p>
+        <p><span class="rol">Sacerdote:</span> Líbranos de todos los males, Señor... — <span class="pueblo"><strong>R/.</strong> Tuyo es el reino, tuyo el poder y la gloria, por siempre, Señor.</span></p>
+        <p><span class="rol">Sacerdote:</span> La paz del Señor esté siempre con ustedes. — <span class="pueblo"><strong>R/.</strong> Y con tu espíritu.</span></p>
+        <p class="pueblo"><strong>Cordero de Dios</strong>, que quitas el pecado del mundo, ten piedad de nosotros. (2 veces) · Cordero de Dios, que quitas el pecado del mundo, danos la paz.</p>
+        <p class="rubrica">🧎 De rodillas o inclinados.</p>
+        <p><span class="rol">Sacerdote:</span> Este es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor. — <span class="pueblo"><strong>R/.</strong> Señor, no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme.</span></p>
+      </div>
+      <div class="challenge-box" style="margin:0.8rem 0;">
+        <strong>🙏 Comunión Espiritual:</strong>
+        <p class="prayer-text">Creo, Jesús mío, que estás real y verdaderamente en el cielo y en el Santísimo Sacramento del Altar. Te amo sobre todas las cosas y deseo vivamente recibirte dentro de mi alma, pero no pudiendo hacerlo ahora sacramentalmente, ven al menos espiritualmente a mi corazón. Y como si ya te hubiese recibido, te abrazo y me uno del todo a Ti. Señor, no permitas que jamás me aparte de Ti. Amén.</p>
+      </div>
+      <span class="tag-sub">Oración después de la Comunión (Propia del día)</span>
+      <p><span class="rol">Sacerdote:</span> Oremos.</p>
+      <p id="oracion-postcomunion" class="prayer-text"></p>
+      <p class="pueblo"><span class="rol">Asamblea:</span> Amén.</p>
+    </section>
+
+    <section id="sec-finales" class="content-card">
+      <span class="tag">D) Rito de conclusión</span>
+      <p class="rubrica">a) Breves avisos, si fuere necesario.</p>
+      <p class="rubrica">🧍 De pie. b) El saludo y la bendición del sacerdote (en algunos días y ocasiones se enriquece con la oración sobre el pueblo o fórmula más solemne).</p>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">Sacerdote:</span> El Señor esté con ustedes. — <span class="pueblo"><strong>R/.</strong> Y con tu espíritu.</span></p>
+        <p><span class="rol">Sacerdote:</span> La bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre ustedes. — <span class="pueblo"><strong>R/.</strong> Amén.</span></p>
+      </div>
+      <p class="rubrica">c) La despedida del pueblo, por parte del diácono o del sacerdote, para que cada uno regrese a su bien obrar, alabando y bendiciendo a Dios.</p>
+      <div class="liturgy-dialogue">
+        <p><span class="rol">Sacerdote / Diácono:</span> Pueden ir en paz. — <span class="pueblo"><strong>R/.</strong> Demos gracias a Dios.</span></p>
+      </div>
+      <hr class="soft-divider" />
+      <p class="rubrica">d) El beso del altar por parte del sacerdote y del diácono y después la inclinación profunda al altar de parte del sacerdote, del diácono y de los demás ministros.</p>
+    </section>
+
+    <section id="sec-semilla" class="content-card">
+      <span class="tag">Para niños, jóvenes y familias</span>
+      <h3>🌱 La Semilla de Hoy</h3>
+      <p id="semilla-frase" class="highlight-quote"></p>
+      <div class="challenge-box">
+        <strong>Reto práctico del día:</strong>
+        <p id="semilla-reto"></p>
+      </div>
+      <hr class="soft-divider" />
+      <div class="saint-box">
+        <span class="tag">Testigo de fe</span>
+        <h3 id="santo-nombre"></h3>
+        <p id="santo-bio" class="body-text"></p>
+      </div>
+      <hr class="soft-divider" />
+      <span class="tag">Oración personal para el día</span>
+      <p id="oracion-texto" class="prayer-text"></p>
+    </section>
+
+    <div class="action-bar">
+      <button id="btn-whatsapp" class="btn-wa">📲 Compartir este día por WhatsApp</button>
+      <button id="btn-copy-link" class="btn-secondary">🔗 Copiar enlace del día</button>
+      <button id="btn-print" class="btn-print">🖨️ Descargar / Imprimir Misal del Mes (PDF A5)</button>
+    </div>
+  </main>
+
+  <section id="print-layout" class="print-only"></section>
+
+  <footer class="app-footer no-print">
+    <p><strong>Pan diario de la Palabra</strong> · Alimento para el alma</p>
+    <small>© 2027 Pan diario de la Palabra · Táchira, Venezuela · Todos los derechos reservados.</small><br>
+    <small style="font-size:0.75rem; opacity:0.8;">Textos litúrgicos: Misal Romano (uso en Venezuela) · Textos bíblicos: El Libro del Pueblo de Dios. Reflexiones y diseño propios.</small>
+  </footer>
+
+  <script src="datos-mes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
