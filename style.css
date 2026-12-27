@@ -1,0 +1,305 @@
+:root {
+  --bg-page: #fbf9f5;
+  --bg-card: #ffffff;
+  --text-main: #2d3142;
+  --text-muted: #6b7280;
+  --warm-cream: #fef3c7;
+  --mint-soft: #dcfce7;
+  --wa-green: #25D366;
+  --rubric-red: #b91c1c;
+  --font-size-base: 17px;
+  --liturgical-color: #16a34a;
+}
+
+body.warm-mode {
+  --bg-page: #f5efe6;
+  --bg-card: #fcf8f2;
+  --text-main: #292524;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: var(--font-size-base);
+  line-height: 1.65;
+}
+
+.topbar {
+  background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.badge-construccion {
+  background: #fde68a;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.topbar h1 { font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin-top: 2px; }
+.subtitle { font-size: 0.85rem; color: #475569; font-weight: 600; }
+
+.controls button {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.date-navigator {
+  background: #fff;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.month-tabs { display: flex; gap: 8px; margin-bottom: 0.6rem; }
+.month-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+.month-btn.active { background: #1e3a8a; color: #fff; }
+
+.day-scroller { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.day-pill {
+  min-width: 56px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.day-pill.active {
+  background: var(--liturgical-color);
+  color: #fff;
+  border-color: var(--liturgical-color);
+  font-weight: 800;
+}
+
+.container { max-width: 700px; margin: 1.2rem auto; padding: 0 1rem; }
+
+.day-header-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border-left: 6px solid var(--liturgical-color);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+}
+
+.liturgical-pill {
+  display: inline-block;
+  background: var(--liturgical-color);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.rubric-banner {
+  font-size: 0.85rem;
+  color: var(--rubric-red);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.section-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: #334155;
+}
+.tab-btn.active { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+.tab-pastoral.active { background: #059669; border-color: #059669; color: #fff; }
+
+.content-card {
+  display: none;
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  margin-bottom: 1.2rem;
+}
+.content-card.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.tag-sub {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.rubrica {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--rubric-red);
+  margin: 6px 0;
+}
+
+.rol {
+  font-weight: 800;
+  color: var(--rubric-red);
+  font-size: 0.88rem;
+}
+
+.pueblo { color: #1e293b; }
+.liturgy-dialogue p { margin-bottom: 8px; }
+
+.liturgy-box {
+  background: #f8fafc;
+  border-left: 3px solid #94a3b8;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  margin: 1rem 0;
+}
+
+.acclamation-box {
+  background: #fefce8;
+  border-left: 4px solid #eab308;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin: 0.8rem 0 1.2rem 0;
+}
+
+.scripture-text {
+  font-family: 'Lora', serif;
+  margin-top: 8px;
+  margin-bottom: 0.8rem;
+  white-space: pre-line;
+}
+
+.liturgy-response {
+  font-size: 0.92rem;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 1.4rem;
+}
+
+.psalm-block {
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 14px;
+  margin-bottom: 1.4rem;
+}
+.antifona { font-weight: 700; color: #1e3a8a; margin: 4px 0; }
+
+.highlight-quote {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #065f46;
+  background: var(--mint-soft);
+  padding: 1rem;
+  border-radius: 14px;
+  margin: 0.8rem 0;
+}
+
+.challenge-box {
+  background: var(--warm-cream);
+  padding: 1rem;
+  border-radius: 14px;
+}
+
+.prayer-text { font-family: 'Lora', serif; font-style: italic; margin: 8px 0; }
+.soft-divider { border: 0; border-top: 1px dashed #cbd5e1; margin: 1.2rem 0; }
+
+.action-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+.btn-wa, .btn-secondary, .btn-print {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+.btn-wa { background: var(--wa-green); color: #fff; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); }
+.btn-secondary { background: #e2e8f0; color: #1e293b; }
+.btn-print { background: #1e3a8a; color: #fff; }
+
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.print-only { display: none; }
+
+@media print {
+  @page { size: A5 portrait; margin: 14mm; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: #fff; font-size: 10pt; line-height: 1.42; color: #000; }
+  .print-cover, .print-ordinary, .print-day { page-break-after: always; }
+  .print-cover { text-align: center; padding-top: 15mm; }
+  .print-cover img { max-width: 100%; max-height: 165mm; border-radius: 8px; }
+  .print-day h2, .print-ordinary h2 { font-size: 12.5pt; border-bottom: 1.5px solid #333; padding-bottom: 3px; margin-bottom: 6px; }
+  .print-sec { font-weight: bold; text-transform: uppercase; font-size: 8.2pt; margin-top: 7px; color: #222; }
+  .print-rub { font-style: italic; font-size: 8.5pt; color: #7f1d1d; }
+  .print-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    margin-top: 10px;
+    color: #444;
+    border-top: 1px solid #ccc;
+    padding-top: 4px;
+  }
+}
