@@ -123,7 +123,7 @@ document.getElementById("btn-theme").onclick = () => {
 document.getElementById("btn-whatsapp").onclick = () => {
   const shareUrl = `${window.location.origin}${window.location.pathname}?fecha=${currentDay.fecha}`;
   const mensaje = `📖 *Pan diario de la Palabra* (Táchira)\n📅 *${currentDay.tituloFecha}*\n✨ _${currentDay.celebracion}_\n\n🌱 *Semilla de hoy:* ${currentDay.semillaFrase}\n\n👉 Sigue la Misa completa, las lecturas y la reflexión aquí:\n${shareUrl}`;
-  window.open(`https://wa.me{encodeURIComponent(mensaje)}`, "_blank");
+  window.open(`whatsapp://send?text=${encodeURIComponent(mensaje)}`, "_blank");
 };
 
 document.getElementById("btn-copy-link").onclick = () => {
@@ -205,8 +205,11 @@ document.getElementById("btn-print").onclick = () => {
     </div>
   `;
 
-  printArea.innerHTML = html;
-  window.print();
+    printArea.innerHTML = html;
+  setTimeout(() => {
+    window.print();
+  }, 400);
 };
 
 selectDay(getInitialDay());
+
