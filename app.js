@@ -212,4 +212,11 @@ document.getElementById("btn-print").onclick = () => {
 };
 
 selectDay(getInitialDay());
+if (new URLSearchParams(window.location.search).get("modo") === "imprenta") {
+  document.getElementById("btn-print").style.display = "block";
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
 
