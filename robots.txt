@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pandiariodelapalabra.github.io/sitemap.xml
