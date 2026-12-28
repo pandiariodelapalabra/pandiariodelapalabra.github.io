@@ -135,13 +135,12 @@ document.getElementById("btn-copy-link").onclick = () => {
 document.getElementById("btn-print").onclick = () => {
   const printArea = document.getElementById("print-layout");
   const daysOfMonth = MISAL_DATA.filter(d => d.mes === currentMonth);
+  const portadaImg = currentMonth === "2027-02" ? "febreportada.jpg" : "enerportada.jpg";
+  const contraportadaImg = currentMonth === "2027-02" ? "febrecontraport.jpg" : "enercontraport.jpg";
 
   let html = `
-    <div class="print-cover">
-      <img src="portada.png" alt="Portada Pan diario de la Palabra" />
-      <p style="margin-top:10px; font-weight:bold;">Pan diario de la Palabra · Alimento para el alma</p>
-      <p>Táchira, Venezuela</p>
-      <p style="font-size:8pt; color:#555; margin-top:6px;">© 2027 Pan diario de la Palabra · Todos los derechos reservados.</p>
+    <div class="print-cover" style="padding-top:0;">
+      <img src="${portadaImg}" alt="Portada Pan diario de la Palabra" style="width:100%; max-height:190mm; object-fit:contain;" />
     </div>
 
     <div class="print-ordinary">
@@ -167,7 +166,6 @@ document.getElementById("btn-print").onclick = () => {
       <strong>c)</strong> La despedida del pueblo: Pueden ir en paz (<strong>R/.</strong> Demos gracias a Dios).<br>
       <strong>d)</strong> El beso del altar por parte del sacerdote y del diácono y después la inclinación profunda al altar de parte del sacerdote, del diácono y de los demás ministros.</p>
       
-      <p style="font-size:7.5pt; color:#555; margin-top:8px;">© 2027 Pan diario de la Palabra · Táchira, Venezuela. Textos litúrgicos: Misal Romano. Textos bíblicos: El Libro del Pueblo de Dios.</p>
       <div class="print-footer">
         <span>© 2027 <strong>Pan diario de la Palabra</strong> · Alimento para el alma</span>
         <span>Táchira, Venezuela</span>
@@ -200,6 +198,12 @@ document.getElementById("btn-print").onclick = () => {
       </div>
     `;
   });
+
+  html += `
+    <div class="print-cover" style="padding-top:0; page-break-after:auto;">
+      <img src="${contraportadaImg}" alt="Contraportada Pan diario de la Palabra" style="width:100%; max-height:190mm; object-fit:contain;" />
+    </div>
+  `;
 
   printArea.innerHTML = html;
   window.print();
