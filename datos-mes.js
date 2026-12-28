@@ -65,7 +65,9 @@ const MISAL_DATA = [
     santoBio: "La imposición de la ceniza nos recuerda nuestra humildad y el llamado a vivir para el Reino de Dios.",
     oracionTexto: "Padre bueno, al iniciar este camino cuaresmal, danos fuerza para vencer el egoísmo y abrir nuestro corazón a tu misericordia. Amén."
   },
-    "2027-01-02": {
+  {
+    fecha: "2027-01-02",
+    mes: "2027-01",
     diaCorto: "Sáb 2",
     tituloFecha: "Sábado 2 de Enero de 2027",
     celebracion: "San Basilio Magno y San Gregorio Nacianceno, obispos y doctores",
@@ -96,7 +98,9 @@ const MISAL_DATA = [
     santoBio: "Amigos entrañables del siglo IV que defendieron con valentía la fe en la Santísima Trinidad y se entregaron al servicio de los más pobres.",
     oracionTexto: "Señor Jesús, hazme humilde como Juan el Bautista para no buscar mi propia gloria, sino señalar siempre tu presencia con mis palabras y obras. Amén."
   },
-  "2027-01-03": {
+  {
+    fecha: "2027-01-03",
+    mes: "2027-01",
     diaCorto: "Dom 3",
     tituloFecha: "Domingo 3 de Enero de 2027",
     celebracion: "II Domingo después de Navidad",
@@ -127,7 +131,9 @@ const MISAL_DATA = [
     santoBio: "En el nombre de Jesús se resume nuestra salvación, pues significa «Dios salva» y nos recuerda su cercanía constante.",
     oracionTexto: "Padre bueno, gracias por enviarnos a tu Hijo como luz en medio de nuestras oscuridades. Ilumina los ojos de mi corazón para reconocerte hoy. Amén."
   },
-  "2027-01-04": {
+  {
+    fecha: "2027-01-04",
+    mes: "2027-01",
     diaCorto: "Lun 4",
     tituloFecha: "Lunes 4 de Enero de 2027",
     celebracion: "Feria de Navidad (antes de Epifanía)",
@@ -158,7 +164,9 @@ const MISAL_DATA = [
     santoBio: "Madre de familia y educadora que, tras quedar viuda, dedicó su vida a enseñar a los niños más necesitados.",
     oracionTexto: "Señor Jesús, entra como luz nueva en mis preocupaciones de hoy y enséñame a amar con hechos concretos a quienes me rodean. Amén."
   },
-  "2027-01-05": {
+  {
+    fecha: "2027-01-05",
+    mes: "2027-01",
     diaCorto: "Mar 5",
     tituloFecha: "Martes 5 de Enero de 2027",
     celebracion: "Feria de Navidad · Víspera de Epifanía",
@@ -189,7 +197,9 @@ const MISAL_DATA = [
     santoBio: "Obispo misionero incansable que fundó numerosas escuelas y parroquias para atender a las familias inmigrantes.",
     oracionTexto: "Señor Jesús, pongo en tus manos lo poco que tengo y lo poco que soy; bendícelo y multiplícalo para bien de mis hermanos. Amén."
   },
-  "2027-01-06": {
+  {
+    fecha: "2027-01-06",
+    mes: "2027-01",
     diaCorto: "Mié 6",
     tituloFecha: "Miércoles 6 de Enero de 2027",
     celebracion: "Solemnidad de la Epifanía del Señor",
@@ -197,7 +207,7 @@ const MISAL_DATA = [
     tieneGloria: true,
     tieneCredo: true,
     colorLiturgico: "Blanco",
-    colorHex: "#f8fafc",
+    colorHex: "#d97706",
     oracionColecta: "Señor Dios, que en este día revelaste a tu Hijo único a las naciones por la guía de una estrella, concede a quienes ya te conocemos por la fe poder contemplar un día la hermosura de tu gloria. Por nuestro Señor Jesucristo.",
     r1Cita: "Isaías 60, 1-6",
     r1Texto: "¡Levántate, resplandece, porque llega tu luz y la gloria del Señor brilla sobre ti! Porque las tinieblas cubren la tierra y una densa oscuridad a las naciones, pero sobre ti brillará el Señor y su gloria aparecerá sobre ti. Las naciones caminarán a tu luz y los reyes al resplandor de tu aurora. Mira a tu alrededor y observa: todos se han reunido y vienen hacia ti; tus hijos llegan desde lejos y tus hijas son llevadas en brazos. Al ver esto, estarás radiante, palpitará y se ensanchará tu corazón, porque se volcarán sobre ti los tesoros del mar y las riquezas de las naciones llegarán hasta ti. Te cubrirá una multitud de camellos, de dromedarios de Madián y de Efá. Todos ellos vendrán desde Sabá, trayendo oro e incienso, y pregonarán las alabanzas del Señor.",
@@ -220,4 +230,5 @@ const MISAL_DATA = [
     santoBio: "La Epifanía celebra que Jesús no vino solo para unos pocos, sino como luz y salvación abierta a toda la humanidad.",
     oracionTexto: "Señor Jesús, sé tú la estrella que guíe mis pasos cada día; recíbeme junto a María y transforma mi corazón para volver siempre por caminos de bien. Amén."
   }
-};
+];
+
