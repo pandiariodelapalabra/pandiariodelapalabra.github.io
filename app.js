@@ -219,4 +219,22 @@ if (new URLSearchParams(window.location.search).get("modo") === "imprenta") {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const installBox = document.getElementById("install-box");
+  if (installBox) installBox.style.display = "block";
+});
+
+const btnInstall = document.getElementById("btn-install-pwa");
+if (btnInstall) {
+  btnInstall.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById("install-box").style.display = "none";
+  };
+}
 
