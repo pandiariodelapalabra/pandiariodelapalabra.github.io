@@ -1,4 +1,4 @@
-const CACHE_NAME = "pan-diario-v7";
+const CACHE_NAME = "pan-diario-v8";
 const ASSETS = [
   "./",
   "./index.html",
