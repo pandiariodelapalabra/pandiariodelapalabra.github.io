@@ -75,7 +75,7 @@ const MISAL_DATA = [
     tieneGloria: false,
     tieneCredo: false,
     colorLiturgico: "Blanco",
-    colorHex: "#d97706"",
+    colorHex: "#d97706",
     oracionColecta: "Señor Dios, que quisiste instruir a tu Iglesia con los ejemplos y enseñanzas de los santos obispos Basilio y Gregorio, concédenos aprender humildemente tu verdad y cumplirla fielmente en la caridad. Por nuestro Señor Jesucristo.",
     r1Cita: "1 Juan 2, 22-28",
     r1Texto: "Queridos hijos: ¿Quién es el mentiroso, sino el que niega que Jesús es el Cristo? Ese es el Anticristo: el que niega al Padre y al Hijo. Todo el que niega al Hijo tampoco tiene al Padre; el que confiesa al Hijo también tiene al Padre. En cuanto a ustedes, que permanezca en ustedes lo que oyeron desde el principio. Si permanece en ustedes lo que oyeron desde el principio, también ustedes permanecerán en el Hijo y en el Padre. Y esta es la promesa que él mismo nos hizo: la vida eterna. Les escribí esto a propósito de los que intentan engañarlos. En cuanto a ustedes, la unción que recibieron de él permanece en ustedes, y no necesitan que nadie les enseñe. Pero como su unción los instruye acerca de todas las cosas, y ella es verdadera y no mentirosa, permanezcan en él, tal como ella les enseñó. Sí, hijos míos, permanezcan en él, para que cuando él se manifieste tengamos plena confianza, y no sintamos vergüenza lejos de él en el día de su Venida.",
