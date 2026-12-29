@@ -30,7 +30,7 @@ function renderDayScroller() {
     const pill = document.createElement("button");
     pill.className = "day-pill" + (day.fecha === currentDay.fecha ? " active" : "");
     pill.textContent = day.diaCorto;
-    pill.onclick = () => selectDay(day);
+    pill.onclick = () => selectDay(day, false);
     dayScroller.appendChild(pill);
   });
 }
@@ -106,7 +106,7 @@ function selectDay(dayOrFecha, shouldScroll = false) {
   if (shouldScroll) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  
+}
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
@@ -121,7 +121,7 @@ document.querySelectorAll(".month-btn").forEach(btn => {
   btn.onclick = () => {
     currentMonth = btn.dataset.month;
     const firstOfMonth = MISAL_DATA.find(d => d.mes === currentMonth);
-    if (firstOfMonth) selectDay(firstOfMonth);
+    if (firstOfMonth) selectDay(firstOfMonth, false);
   };
 });
 
@@ -225,13 +225,13 @@ document.getElementById("btn-print").onclick = () => {
     </div>
   `;
 
-    printArea.innerHTML = html;
+  printArea.innerHTML = html;
   setTimeout(() => {
     window.print();
   }, 400);
 };
 
-selectDay(getInitialDay());
+selectDay(getInitialDay(), false);
 if (new URLSearchParams(window.location.search).get("modo") === "imprenta") {
   document.getElementById("btn-print").style.display = "block";
 }
@@ -257,4 +257,3 @@ if (btnInstall) {
     document.getElementById("install-box").style.display = "none";
   };
 }
-
