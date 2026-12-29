@@ -104,12 +104,9 @@ function selectDay(dayOrFecha, shouldScroll = false) {
   renderDayScroller();
 
   if (shouldScroll) {
-    const appTop = document.getElementById("app-web");
-    if (appTop) {
-      appTop.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
-}
+  
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
