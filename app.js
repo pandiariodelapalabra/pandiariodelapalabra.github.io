@@ -4,6 +4,76 @@ let fontSize = 17;
 
 const dayScroller = document.getElementById("day-scroller");
 
+function injectSpecialStyles() {
+  if (document.getElementById("special-days-styles")) return;
+  const style = document.createElement("style");
+  style.id = "special-days-styles";
+  style.textContent = `
+    .day-pill.is-sunday:not(.active) {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%) !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+      font-weight: 800 !important;
+    }
+    .day-pill.is-feast:not(.active) {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+      border-color: #fbbf24 !important;
+      color: #b45309 !important;
+      font-weight: 800 !important;
+    }
+    .day-pill.is-sunday.is-feast:not(.active) {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%) !important;
+      border-color: #38bdf8 !important;
+      color: #1e3a8a !important;
+      font-weight: 800 !important;
+    }
+    .special-card-sunday {
+      min-width: 185px;
+      scroll-snap-align: start;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .special-card-feast {
+      min-width: 185px;
+      scroll-snap-align: start;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .special-card-sunday-feast {
+      min-width: 185px;
+      scroll-snap-align: start;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+      border: 1.5px solid #38bdf8;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function classifyDay(day) {
+  const isSunday = day.diaCorto.startsWith("Dom") || day.tituloFecha.startsWith("Domingo");
+  const nota = (day.notaLiturgica || "").toLowerCase();
+  const cel = (day.celebracion || "").toLowerCase();
+  const isFeast =
+    nota.includes("solemnidad") ||
+    nota.includes("fiesta") ||
+    cel.includes("solemnidad") ||
+    cel.includes("fiesta") ||
+    cel.includes("miércoles de ceniza");
+  return { isSunday, isFeast };
+}
+
 function getInitialDay() {
   const params = new URLSearchParams(window.location.search);
   const fechaParam = params.get("fecha");
@@ -27,11 +97,76 @@ function renderDayScroller() {
   dayScroller.innerHTML = "";
   const days = MISAL_DATA.filter(d => d.mes === currentMonth);
   days.forEach(day => {
+    const { isSunday, isFeast } = classifyDay(day);
     const pill = document.createElement("button");
-    pill.className = "day-pill" + (day.fecha === currentDay.fecha ? " active" : "");
-    pill.textContent = day.diaCorto;
+    let cls = "day-pill";
+    if (day.fecha === currentDay.fecha) cls += " active";
+    if (isSunday) cls += " is-sunday";
+    if (isFeast) cls += " is-feast";
+    pill.className = cls;
+
+    if (isSunday && isFeast) {
+      pill.textContent = `✨ ${day.diaCorto}`;
+    } else if (isSunday) {
+      pill.textContent = `☀️ ${day.diaCorto}`;
+    } else if (isFeast) {
+      pill.textContent = `✨ ${day.diaCorto}`;
+    } else {
+      pill.textContent = day.diaCorto;
+    }
+
     pill.onclick = () => selectDay(day, false);
     dayScroller.appendChild(pill);
+  });
+}
+
+function renderSpecialHighlights() {
+  const headings = Array.from(document.querySelectorAll("section.card h3"));
+  const targetH3 = headings.find(h =>
+    h.textContent.includes("Solemnidades y Fiestas") ||
+    h.textContent.includes("Domingos y Fiestas")
+  );
+  if (!targetH3) return;
+
+  targetH3.textContent = "Domingos y Fiestas del Mes";
+  const scrollerContainer = targetH3.nextElementSibling;
+  if (!scrollerContainer) return;
+
+  const daysOfMonth = MISAL_DATA.filter(d => d.mes === currentMonth);
+  const specialDays = daysOfMonth.filter(d => {
+    const { isSunday, isFeast } = classifyDay(d);
+    return isSunday || isFeast;
+  });
+
+  scrollerContainer.innerHTML = "";
+  specialDays.forEach(day => {
+    const { isSunday, isFeast } = classifyDay(day);
+    const card = document.createElement("div");
+
+    let badgeLabel = "";
+    let dateColor = "#0369a1";
+    if (isSunday && isFeast) {
+      card.className = "special-card-sunday-feast";
+      badgeLabel = "☀️ DÍA DEL SEÑOR · ✨ FIESTA";
+      dateColor = "#1e3a8a";
+    } else if (isSunday) {
+      card.className = "special-card-sunday";
+      badgeLabel = "☀️ DÍA DEL SEÑOR";
+      dateColor = "#0369a1";
+    } else {
+      card.className = "special-card-feast";
+      badgeLabel = "✨ SOLEMNIDAD / FIESTA";
+      dateColor = "#b45309";
+    }
+
+    const shortMonth = day.mes === "2027-02" ? "Feb" : "Ene";
+    card.innerHTML = `
+      <div style="font-size:0.68rem; font-weight:800; letter-spacing:0.3px; color:${dateColor}; margin-bottom:2px;">${badgeLabel}</div>
+      <strong style="font-size:0.84rem; color:${dateColor};">${day.diaCorto} ${shortMonth}</strong>
+      <div style="font-weight:700; font-size:0.88rem; margin-top:2px; color:#1e293b;">${day.celebracion}</div>
+    `;
+    card.onclick = () => selectDay(day, true);
+    scrollerContainer.appendChild(card);
   });
 }
 
@@ -102,6 +237,7 @@ function selectDay(dayOrFecha, shouldScroll = false) {
 
   renderMonthTabs();
   renderDayScroller();
+  renderSpecialHighlights();
 
   if (shouldScroll) {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -231,7 +367,9 @@ document.getElementById("btn-print").onclick = () => {
   }, 400);
 };
 
+injectSpecialStyles();
 selectDay(getInitialDay(), false);
+
 if (new URLSearchParams(window.location.search).get("modo") === "imprenta") {
   document.getElementById("btn-print").style.display = "block";
 }
