@@ -35,11 +35,27 @@ function renderDayScroller() {
   });
 }
 
-function selectDay(day) {
-  currentDay = day;
-  document.documentElement.style.setProperty("--liturgical-color", day.colorHex);
+function selectDay(dayOrFecha, shouldScroll = false) {
+  const day = typeof dayOrFecha === "string"
+    ? MISAL_DATA.find(d => d.fecha === dayOrFecha)
+    : dayOrFecha;
 
-  document.getElementById("liturgical-badge").textContent = `Color litúrgico: ${day.colorLiturgico}`;
+  if (!day) {
+    alert("Esta fecha aún se está preparando en el misal.");
+    return;
+  }
+
+  currentDay = day;
+  currentMonth = day.mes;
+
+  const badgeColor = day.colorHex || "#d97706";
+  document.documentElement.style.setProperty("--liturgical-color", badgeColor);
+
+  const badgeEl = document.getElementById("liturgical-badge");
+  badgeEl.textContent = `Color litúrgico: ${day.colorLiturgico}`;
+  badgeEl.style.backgroundColor = badgeColor;
+  badgeEl.style.color = "#ffffff";
+
   document.getElementById("day-title").textContent = day.tituloFecha;
   document.getElementById("day-celebration").textContent = day.celebracion;
   document.getElementById("day-rubric-note").textContent = `📌 ${day.notaLiturgica}`;
@@ -86,6 +102,13 @@ function selectDay(day) {
 
   renderMonthTabs();
   renderDayScroller();
+
+  if (shouldScroll) {
+    const appTop = document.getElementById("app-web");
+    if (appTop) {
+      appTop.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 }
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
