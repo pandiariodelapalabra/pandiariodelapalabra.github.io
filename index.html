@@ -28,6 +28,10 @@
       <span class="badge-construccion">MISAL DIGITAL · CICLO B </span>
       <h1>Pan diario de la Palabra</h1>
       <p class="subtitle">Táchira · Venezuela</p>
+       <div id="reloj-venezuela" style="display:inline-flex; align-items:center; gap:5px; margin-top:4px; padding:2px 9px; border-radius:999px; background:rgba(128,128,128,0.12); border:1px solid rgba(128,128,128,0.22); font-size:0.72rem; font-weight:600; color:inherit; width:fit-content;">
+      <span>🇻🇪</span>
+      <span id="fecha-hora-ve">Cargando hora...</span>
+       </div>
     </div>
     <div class="controls">
       <button id="btn-font-down" title="Reducir letra">A-</button>
@@ -300,5 +304,37 @@
 
   <script src="datos-mes.js"></script>
   <script src="app.js"></script>
+  <script>
+  function actualizarRelojVenezuela() {
+    const ahora = new Date();
+    const opcionesFecha = {
+      timeZone: 'America/Caracas',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    };
+    const opcionesHora = {
+      timeZone: 'America/Caracas',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    };
+
+    let fechaTexto = ahora.toLocaleDateString('es-VE', opcionesFecha);
+    fechaTexto = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+    const horaTexto = ahora.toLocaleTimeString('es-VE', opcionesHora);
+
+    const contenedor = document.getElementById('fecha-hora-ve');
+    if (contenedor) {
+      contenedor.textContent = `${fechaTexto} · ${horaTexto}`;
+    }
+  }
+
+  actualizarRelojVenezuela();
+  setInterval(actualizarRelojVenezuela, 1000);
+</script>
+
 </body>
 </html>
