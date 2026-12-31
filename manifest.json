@@ -1,16 +1,24 @@
 {
   "name": "Pan diario de la Palabra",
   "short_name": "Pan Diario",
-  "description": "Misal diario interactivo, lecturas y semilla de fe · Táchira, Venezuela",
+  "description": "Misal diario interactivo, lecturas de la Misa y oraciones.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fbf9f5",
   "theme_color": "#1e3a8a",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "enerportada.jpg",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
